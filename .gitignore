@@ -1,0 +1,10 @@
+firmware/esp32c3/build/
+firmware/esp32c3/sdkconfig
+firmware/esp32c3/sdkconfig.old
+firmware/esp32c3/managed_components/
+__pycache__/
+*.pyc
+.venv/
+.env
+*.env
+.DS_Store
