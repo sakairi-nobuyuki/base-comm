@@ -14,7 +14,11 @@ if [[ "$command" == "flash" || "$command" == "monitor" || "$command" == "flash-m
     fi
     # Resolve symlinks so Docker receives the physical device.
     real_port="$(readlink -f -- "$port")"
-    args+=(--device "$real_port:/dev/esp32")
+#    args+=(--device "$real_port:/dev/esp32")
+    args+=(
+    --device "$real_port:/dev/esp32"
+    --group-add "$(stat -c '%g' "$real_port")"
+)
     # Use current user to avoid root-owned build artifacts.
     args+=(-u "$(id -u):$(id -g)" -e HOME=/tmp)
     case "$command" in
