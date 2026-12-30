@@ -6,6 +6,9 @@ image="${IDF_IMAGE:-espressif/idf:v5.5.2}"
 command="${1:-build}"
 if (($# > 0)); then shift; fi
 args=(--rm -v "$root/firmware/esp32c3:/project" -w /project)
+if [[ "$command" == "monitor" || "$command" == "flash-monitor" ]]; then
+    args+=(-it)
+fi
 if [[ "$command" == "flash" || "$command" == "monitor" || "$command" == "flash-monitor" ]]; then
     port="${ESP_PORT:-/dev/ttyACM0}"
     if [[ ! -e "$port" ]]; then
